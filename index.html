@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Retro Study Planner</title>
+
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Study Manager</h1>
+            <p>Retro productivity dashboard</p>
+        </div>
+    </header>
+
+    <div class="planner-card">
+
+        <!-- USER NAME -->
+        <div class="user-section">
+            <input type="text" id="usernameInput" placeholder="Enter subject name" />
+            <button id="saveUserBtn">Load Planner</button>
+        </div>
+
+        <!-- FORM -->
+        <div class="task-form">
+
+            <input type="text" id="taskInput" placeholder="Study task..." />
+
+            <select id="subjectInput">
+                <option value="">Subject</option>
+                <option>Math</option>
+                <option>Science</option>
+                <option>English</option>
+                <option>History</option>
+                <option>Programming</option>
+            </select>
+
+            <select id="priorityInput">
+                <option value="">Priority</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+
+            <input type="date" id="dateInput" />
+
+            <button id="addTaskBtn">Add Task</button>
+
+        </div>
+
+        <!-- SEARCH + FILTERS -->
+        <div class="filters">
+
+            <input type="text" id="searchInput" placeholder="Search tasks..." />
+
+            <select id="filterSubject">
+                <option value="all">All Subjects</option>
+                <option value="Math">Math</option>
+                <option value="Science">Science</option>
+                <option value="English">English</option>
+                <option value="History">History</option>
+                <option value="Programming">Programming</option>
+            </select>
+
+            <select id="filterPriority">
+                <option value="all">All Priorities</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+
+        </div>
+
+        <!-- STATS -->
+        <div class="stats">
+
+            <div class="stat-box">
+                <h2 id="totalTasks">0</h2>
+                <span>Total</span>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="completedTasks">0</h2>
+                <span>Completed</span>
+            </div>
+</body>
+<script src="studyplanner_app.js"></script>
+</html>
