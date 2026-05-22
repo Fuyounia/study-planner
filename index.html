@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
 <title>Retro Study Planner</title>
 
 <link rel="stylesheet" href="style.css" />
@@ -15,23 +16,36 @@
 
     <header>
         <div>
-            <h1>Study Manager</h1>
+            <h1>Study Planner</h1>
             <p>Retro productivity dashboard</p>
         </div>
     </header>
 
     <div class="planner-card">
 
-        <!-- USER NAME -->
+        <!-- USER -->
         <div class="user-section">
-            <input type="text" id="usernameInput" placeholder="Enter subject name" />
-            <button id="saveUserBtn">Load Planner</button>
+
+            <input
+                type="text"
+                id="usernameInput"
+                placeholder="Enter your name"
+            >
+
+            <button type="button" id="loadUserBtn">
+                Load Planner
+            </button>
+
         </div>
 
-        <!-- FORM -->
+        <!-- TASK FORM -->
         <div class="task-form">
 
-            <input type="text" id="taskInput" placeholder="Study task..." />
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Study task..."
+            >
 
             <select id="subjectInput">
                 <option value="">Subject</option>
@@ -49,16 +63,22 @@
                 <option value="low">Low</option>
             </select>
 
-            <input type="date" id="dateInput" />
+            <input type="date" id="dateInput">
 
-            <button id="addTaskBtn">Add Task</button>
+            <button type="button" id="addTaskBtn">
+                Add Task
+            </button>
 
         </div>
 
         <!-- SEARCH + FILTERS -->
         <div class="filters">
 
-            <input type="text" id="searchInput" placeholder="Search tasks..." />
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tasks..."
+            >
 
             <select id="filterSubject">
                 <option value="all">All Subjects</option>
@@ -90,6 +110,22 @@
                 <h2 id="completedTasks">0</h2>
                 <span>Completed</span>
             </div>
-</body>
+
+            <div class="stat-box">
+                <h2 id="pendingTasks">0</h2>
+                <span>Pending</span>
+            </div>
+
+        </div>
+
+        <!-- TASK LIST -->
+        <div class="task-list" id="taskList"></div>
+
+    </div>
+
+</div>
+
 <script src="studyplanner_app.js"></script>
+
+</body>
 </html>
