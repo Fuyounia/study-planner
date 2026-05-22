@@ -5,12 +5,9 @@
 }
 
 :root{
-
     --cream:#F5F0E8;
     --cream-dark:#EDE8DE;
-
     --ink:#1A1612;
-    --ink-soft:#3D3830;
     --ink-muted:#6E6860;
 
     --accent:#C84B2F;
@@ -24,9 +21,7 @@
 
     --border:2px solid var(--ink);
     --border-thin:1.5px solid var(--ink);
-
     --radius:4px;
-
     --shadow:4px 4px 0 var(--ink);
 
     --font-display:'Syne', sans-serif;
@@ -35,361 +30,174 @@
 }
 
 body{
-
     background:var(--cream);
-
-    color:var(--ink);
-
     font-family:var(--font-body);
-
-    min-height:100vh;
-
-    padding:40px 20px;
-
     display:flex;
-
     justify-content:center;
+    padding:40px 20px;
 }
 
-.container{
-
-    width:100%;
-
-    max-width:1000px;
-}
-
-header{
-
-    margin-bottom:30px;
-}
+.container{max-width:1000px;width:100%;}
 
 header h1{
-
     font-family:var(--font-display);
-
     font-size:3rem;
-
-    font-weight:800;
-
-    letter-spacing:0.08em;
 }
 
 header p{
-
-    color:var(--ink-muted);
-
     font-family:var(--font-mono);
-
+    color:var(--ink-muted);
     text-transform:uppercase;
-
-    font-size:0.8rem;
 }
 
+/* CARD */
 .planner-card{
-
     background:#fff;
-
     border:var(--border);
-
     border-radius:var(--radius);
-
-    padding:1.5rem;
-
     box-shadow:var(--shadow);
+    padding:1.5rem;
 }
 
 /* USER */
-
 .user-section{
-
     display:flex;
-
-    gap:12px;
-
-    margin-bottom:1.5rem;
+    gap:10px;
+    margin-bottom:1rem;
 }
 
 /* FORM */
-
 .task-form{
-
     display:grid;
-
-    grid-template-columns:2fr 1fr 1fr 1fr auto;
-
-    gap:12px;
-
-    margin-bottom:1.5rem;
+    grid-template-columns:2fr 1fr 1fr 2fr 1fr auto;
+    gap:10px;
+    margin-bottom:1rem;
 }
+
+input,select,textarea{
+    padding:10px;
+    border:var(--border-thin);
+    border-radius:var(--radius);
+    font-family:var(--font-body);
+    background:var(--cream);
+}
+
+textarea{
+    resize:none;
+    min-height:60px;
+}
+
+/* BUTTON */
+button{
+    background:var(--accent);
+    color:white;
+    border:var(--border);
+    cursor:pointer;
+    font-weight:700;
+    box-shadow:3px 3px 0 var(--ink);
+}
+
+button:hover{transform:translate(-1px,-1px);}
 
 /* FILTERS */
-
 .filters{
-
     display:grid;
-
     grid-template-columns:2fr 1fr 1fr;
-
-    gap:12px;
-
-    margin-bottom:1.5rem;
-}
-
-/* INPUTS */
-
-input,
-select{
-
-    background:var(--cream);
-
-    border:var(--border-thin);
-
-    border-radius:var(--radius);
-
-    padding:0.8rem 1rem;
-
-    font-family:var(--font-body);
-
-    font-size:0.9rem;
-
-    outline:none;
-}
-
-input:focus,
-select:focus{
-
-    border-color:var(--accent);
-
-    box-shadow:2px 2px 0 var(--accent-soft);
-}
-
-/* BUTTONS */
-
-button{
-
-    background:var(--accent);
-
-    color:var(--cream);
-
-    border:var(--border);
-
-    border-radius:var(--radius);
-
-    padding:0.8rem 1rem;
-
-    font-weight:700;
-
-    cursor:pointer;
-
-    box-shadow:3px 3px 0 var(--ink);
-
-    transition:0.1s;
-}
-
-button:hover{
-
-    transform:translate(-1px,-1px);
-
-    box-shadow:4px 4px 0 var(--ink);
-}
-
-button:active{
-
-    transform:translate(2px,2px);
-
-    box-shadow:1px 1px 0 var(--ink);
+    gap:10px;
+    margin-bottom:1rem;
 }
 
 /* STATS */
-
 .stats{
-
     display:grid;
-
     grid-template-columns:repeat(3,1fr);
-
-    gap:15px;
-
-    margin-bottom:1.5rem;
+    gap:10px;
+    margin-bottom:1rem;
 }
 
 .stat-box{
-
     background:var(--cream-dark);
-
     border:var(--border);
-
-    border-radius:var(--radius);
-
     padding:1rem;
-
-    box-shadow:var(--shadow);
 }
 
-.stat-box h2{
-
-    font-family:var(--font-mono);
-
-    font-size:2rem;
-}
-
-.stat-box span{
-
-    font-size:0.75rem;
-
-    text-transform:uppercase;
-
-    letter-spacing:0.08em;
-
-    color:var(--ink-muted);
-}
-
-/* TASKS */
-
-.task-list{
-
+/* TASK */
+.task{
+    background:var(--cream);
+    border:var(--border-thin);
+    padding:1rem;
     display:flex;
-
-    flex-direction:column;
-
+    justify-content:space-between;
     gap:10px;
 }
 
-.task{
-
-    background:var(--cream);
-
-    border:var(--border-thin);
-
-    border-radius:var(--radius);
-
-    padding:1rem;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    gap:15px;
-}
-
 .task-left{
-
     display:flex;
-
-    align-items:flex-start;
-
-    gap:12px;
-
-    flex:1;
+    gap:10px;
 }
 
-.task-info h3{
-
-    margin-bottom:4px;
-}
+.task-info h3{margin-bottom:4px;}
 
 .task-info p{
-
-    font-size:0.72rem;
-
     font-family:var(--font-mono);
-
+    font-size:0.75rem;
     color:var(--ink-muted);
 }
 
-.completed h3{
-
-    text-decoration:line-through;
-
+/* NOTES */
+.task-notes{
+    margin-top:6px;
+    font-size:0.75rem;
+    font-family:var(--font-mono);
     color:var(--ink-muted);
+    background:var(--cream-dark);
+    padding:6px;
+    border:1px solid var(--ink-muted);
 }
 
 /* PRIORITY */
-
 .priority-badge{
-
-    display:inline-block;
-
     margin-top:6px;
-
-    padding:3px 8px;
-
-    border-radius:3px;
-
     font-size:0.65rem;
-
-    font-weight:700;
-
+    padding:3px 6px;
+    display:inline-block;
     text-transform:uppercase;
+    font-weight:700;
 }
 
 .priority-high{
-
     background:var(--accent-soft);
-
-    border:1px solid var(--accent);
-
     color:var(--accent);
+    border:1px solid var(--accent);
 }
 
 .priority-medium{
-
     background:var(--amber-soft);
-
-    border:1px solid var(--amber);
-
     color:#7A4E00;
+    border:1px solid var(--amber);
 }
 
 .priority-low{
-
     background:var(--green-soft);
-
-    border:1px solid var(--green);
-
     color:var(--green);
+    border:1px solid var(--green);
 }
 
+/* DELETE */
 .delete-btn{
-
     background:transparent;
-
-    color:var(--accent);
-
     border:1.5px solid var(--accent);
+    color:var(--accent);
 }
 
 .delete-btn:hover{
-
     background:var(--accent-soft);
 }
 
 /* MOBILE */
-
 @media(max-width:768px){
-
-    .task-form,
-    .filters{
-
-        grid-template-columns:1fr;
-    }
-
-    .stats{
-
-        grid-template-columns:1fr;
-    }
-
-    .user-section{
-
-        flex-direction:column;
-    }
-
-    .task{
-
-        flex-direction:column;
-
-        align-items:flex-start;
-    }
+    .task-form,.filters{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr;}
+    .user-section{flex-direction:column;}
+    .task{flex-direction:column;}
 }

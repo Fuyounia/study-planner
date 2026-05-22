@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+<link rel="icon" href="favicon.ico">
 <title>Retro Study Planner</title>
 
-<link rel="stylesheet" href="style.css" />
-<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
 <div class="container">
@@ -25,27 +26,14 @@
 
         <!-- USER -->
         <div class="user-section">
-
-            <input
-                type="text"
-                id="usernameInput"
-                placeholder="Enter your name"
-            >
-
-            <button type="button" id="loadUserBtn">
-                Load Planner
-            </button>
-
+            <input id="usernameInput" type="text" placeholder="Enter your name">
+            <button id="loadUserBtn" type="button">Load Planner</button>
         </div>
 
         <!-- TASK FORM -->
         <div class="task-form">
 
-            <input
-                type="text"
-                id="taskInput"
-                placeholder="Study task..."
-            >
+            <input id="taskInput" type="text" placeholder="Study task...">
 
             <select id="subjectInput">
                 <option value="">Subject</option>
@@ -63,30 +51,26 @@
                 <option value="low">Low</option>
             </select>
 
-            <input type="date" id="dateInput">
+            <textarea id="notesInput" placeholder="Notes (optional)"></textarea>
 
-            <button type="button" id="addTaskBtn">
-                Add Task
-            </button>
+            <input id="dateInput" type="date">
+
+            <button id="addTaskBtn" type="button">Add Task</button>
 
         </div>
 
-        <!-- SEARCH + FILTERS -->
+        <!-- FILTERS -->
         <div class="filters">
 
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search tasks..."
-            >
+            <input id="searchInput" type="text" placeholder="Search tasks...">
 
             <select id="filterSubject">
                 <option value="all">All Subjects</option>
-                <option value="Math">Math</option>
-                <option value="Science">Science</option>
-                <option value="English">English</option>
-                <option value="History">History</option>
-                <option value="Programming">Programming</option>
+                <option>Math</option>
+                <option>Science</option>
+                <option>English</option>
+                <option>History</option>
+                <option>Programming</option>
             </select>
 
             <select id="filterPriority">

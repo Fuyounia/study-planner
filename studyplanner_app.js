@@ -1,15 +1,12 @@
 const taskInput = document.getElementById("taskInput");
 const subjectInput = document.getElementById("subjectInput");
 const priorityInput = document.getElementById("priorityInput");
+const notesInput = document.getElementById("notesInput");
 const dateInput = document.getElementById("dateInput");
 
 const addTaskBtn = document.getElementById("addTaskBtn");
 
 const taskList = document.getElementById("taskList");
-
-const totalTasks = document.getElementById("totalTasks");
-const completedTasks = document.getElementById("completedTasks");
-const pendingTasks = document.getElementById("pendingTasks");
 
 const searchInput = document.getElementById("searchInput");
 const filterSubject = document.getElementById("filterSubject");
@@ -18,219 +15,130 @@ const filterPriority = document.getElementById("filterPriority");
 const usernameInput = document.getElementById("usernameInput");
 const loadUserBtn = document.getElementById("loadUserBtn");
 
+const totalTasks = document.getElementById("totalTasks");
+const completedTasks = document.getElementById("completedTasks");
+const pendingTasks = document.getElementById("pendingTasks");
+
 let currentUser = "";
 let tasks = [];
 
 /* LOAD USER */
-
 loadUserBtn.addEventListener("click", () => {
+    const name = usernameInput.value.trim();
+    if(!name) return alert("Enter name");
 
-    const username = usernameInput.value.trim();
-
-    if(username === ""){
-        alert("Enter your name");
-        return;
-    }
-
-    currentUser = username.toLowerCase();
-
+    currentUser = name.toLowerCase();
     loadTasks();
-
     renderTasks();
 });
 
 /* ADD TASK */
-
 addTaskBtn.addEventListener("click", () => {
 
-    if(currentUser === ""){
-        alert("Load your planner first");
-        return;
-    }
-
-    const taskText = taskInput.value.trim();
-    const subject = subjectInput.value;
-    const priority = priorityInput.value;
-    const dueDate = dateInput.value;
-
-    if(
-        taskText === "" ||
-        subject === "" ||
-        priority === "" ||
-        dueDate === ""
-    ){
-        alert("Fill in all fields");
-        return;
-    }
+    if(!currentUser) return alert("Load planner first");
 
     const task = {
-
         id:Date.now(),
-
-        text:taskText,
-
-        subject,
-
-        priority,
-
-        dueDate,
-
+        text:taskInput.value.trim(),
+        subject:subjectInput.value,
+        priority:priorityInput.value,
+        notes:notesInput.value.trim(),
+        dueDate:dateInput.value,
         completed:false
     };
+
+    if(!task.text || !task.subject || !task.priority || !task.dueDate){
+        return alert("Fill all required fields");
+    }
 
     tasks.push(task);
 
     saveTasks();
-
     renderTasks();
 
     taskInput.value = "";
     subjectInput.value = "";
     priorityInput.value = "";
+    notesInput.value = "";
     dateInput.value = "";
 });
 
-/* SEARCH */
-
+/* FILTERS */
 searchInput.addEventListener("input", renderTasks);
-
 filterSubject.addEventListener("change", renderTasks);
-
 filterPriority.addEventListener("change", renderTasks);
 
 /* RENDER */
-
 function renderTasks(){
 
     taskList.innerHTML = "";
 
-    let filteredTasks = [...tasks];
+    let filtered = tasks.filter(t => {
 
-    const searchValue = searchInput.value.toLowerCase();
-
-    filteredTasks = filteredTasks.filter(task => {
-
-        const matchesSearch =
-            task.text.toLowerCase().includes(searchValue);
-
-        const matchesSubject =
-            filterSubject.value === "all" ||
-            task.subject === filterSubject.value;
-
-        const matchesPriority =
-            filterPriority.value === "all" ||
-            task.priority === filterPriority.value;
-
-        return matchesSearch &&
-               matchesSubject &&
-               matchesPriority;
+        return t.text.toLowerCase().includes(searchInput.value.toLowerCase()) &&
+        (filterSubject.value === "all" || t.subject === filterSubject.value) &&
+        (filterPriority.value === "all" || t.priority === filterPriority.value);
     });
 
-    filteredTasks.forEach(task => {
+    filtered.forEach(task => {
 
-        const taskDiv = document.createElement("div");
+        const div = document.createElement("div");
+        div.className = "task";
 
-        taskDiv.classList.add("task");
+        div.innerHTML = `
+            <div class="task-left">
 
-        if(task.completed){
-            taskDiv.classList.add("completed");
-        }
+                <input type="checkbox" ${task.completed ? "checked":""}>
 
-        taskDiv.innerHTML = `
+                <div class="task-info">
 
-        <div class="task-left">
+                    <h3>${task.text}</h3>
 
-            <input
-                type="checkbox"
-                ${task.completed ? "checked" : ""}
-            >
+                    <p>${task.subject} • ${task.dueDate}</p>
 
-            <div class="task-info">
+                    ${task.notes ? `<div class="task-notes">${task.notes}</div>` : ""}
 
-                <h3>${task.text}</h3>
+                    <div class="priority-badge priority-${task.priority}">
+                        ${task.priority}
+                    </div>
 
-                <p>
-                    ${task.subject}
-                    •
-                    Due: ${task.dueDate}
-                </p>
-
-                <div class="priority-badge priority-${task.priority}">
-                    ${task.priority} Priority
                 </div>
-
             </div>
 
-        </div>
-
-        <button class="delete-btn">
-            Delete
-        </button>
+            <button class="delete-btn">Delete</button>
         `;
 
-        const checkbox = taskDiv.querySelector("input");
-
+        const checkbox = div.querySelector("input");
         checkbox.addEventListener("change", () => {
-
             task.completed = checkbox.checked;
-
             saveTasks();
-
             renderTasks();
         });
 
-        const deleteBtn =
-            taskDiv.querySelector(".delete-btn");
-
-        deleteBtn.addEventListener("click", () => {
-
+        div.querySelector(".delete-btn").addEventListener("click", () => {
             tasks = tasks.filter(t => t.id !== task.id);
-
             saveTasks();
-
             renderTasks();
         });
 
-        taskList.appendChild(taskDiv);
+        taskList.appendChild(div);
     });
 
     updateStats();
 }
 
 /* STATS */
-
 function updateStats(){
-
     totalTasks.textContent = tasks.length;
-
-    const completed =
-        tasks.filter(task => task.completed).length;
-
-    completedTasks.textContent = completed;
-
-    pendingTasks.textContent =
-        tasks.length - completed;
+    completedTasks.textContent = tasks.filter(t => t.completed).length;
+    pendingTasks.textContent = tasks.length - tasks.filter(t => t.completed).length;
 }
 
 /* STORAGE */
-
 function saveTasks(){
-
-    localStorage.setItem(
-
-        `studyPlanner_${currentUser}`,
-
-        JSON.stringify(tasks)
-    );
+    localStorage.setItem(`studyPlanner_${currentUser}`, JSON.stringify(tasks));
 }
 
 function loadTasks(){
-
-    tasks = JSON.parse(
-
-        localStorage.getItem(
-            `studyPlanner_${currentUser}`
-        )
-
-    ) || [];
+    tasks = JSON.parse(localStorage.getItem(`studyPlanner_${currentUser}`)) || [];
 }
